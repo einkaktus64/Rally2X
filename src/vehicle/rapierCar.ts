@@ -1,6 +1,7 @@
 import * as Rapier from '@dimforge/rapier3d-compat';
 import { PHYSICS_DT } from '../core/loop';
 import { heightAt, surfaceAt } from '../core/types';
+import { stageSurfaceAt } from '../race/stage';
 import type { InputState } from '../core/input';
 import { createCarModelState, updateCarModel, DEFAULT_TUNING, MAX_CCD_SUBSTEPS, CAR_MASS } from './carModel';
 import type { CarModelState, Tuning, WheelForces } from './carModel';
@@ -32,13 +33,14 @@ export async function createRapierCar(): Promise<RapierCar> {
 export class RapierCar {
   world: Rapier.World; controller: Rapier.DynamicRayCastVehicleController;
   model: CarModelState = createCarModelState(); tuning: Tuning = { ...DEFAULT_TUNING }; forces: WheelForces | null = null;
+  stageMode = false;
 
   constructor() {
     this.world = new Rapier.World(new Rapier.Vector3(0, -9.81, 0));
     this.world.timestep = PHYSICS_DT;
     this.world.maxCcdSubsteps = MAX_CCD_SUBSTEPS;
     // Flat ground (top y=0) + bump ridges + jump platform. Trimesh raycasts are flaky in this build.
-    this.world.createCollider(Rapier.ColliderDesc.cuboid(100, 0.5, 100).setTranslation(0, -0.5, 0));
+    this.world.createCollider(Rapier.ColliderDesc.cuboid(2500, 0.5, 2500).setTranslation(0, -0.5, 0));
     for (const bx of [2, 6, 10, 14, 18]) this.world.createCollider(Rapier.ColliderDesc.cuboid(1.5, 0.15, 6).setTranslation(bx, 0.15, 0));
     this.world.createCollider(Rapier.ColliderDesc.cuboid(4, 0.6, 6).setTranslation(36, 0.6, 0));
     this.world.step(); // prime broad-phase so the first raycast works
@@ -65,7 +67,7 @@ export class RapierCar {
 
   applyInput(input: InputState): void {
     const pos = this.controller.chassis().translation();
-    const surface = surfaceAt(pos.x, pos.z);
+    const surface = this.stageMode ? stageSurfaceAt(pos.x, pos.z) : surfaceAt(pos.x, pos.z);
     const prevSpeed = this.controller.currentVehicleSpeed();
     const res = updateCarModel(this.model, input, surface, this.tuning, prevSpeed);
     this.model = res.state; this.forces = res.forces;
@@ -88,8 +90,18 @@ export class RapierCar {
   }
 
   reset(): void {
+    this.stageMode = false;
     this.controller.chassis().setTranslation(new Rapier.Vector3(-70, 1.0, 0), true);
     this.controller.chassis().setRotation(new Rapier.Quaternion(0, 0, 0, 1), true);
+    this.controller.chassis().setLinvel(new Rapier.Vector3(0, 0, 0), true);
+    this.model = createCarModelState();
+  }
+
+  placeAt(x: number, z: number, heading: number): void {
+    // Forward axis is +X; rotating about +Y by -heading gives direction (cos h, -sin h) -> use angle = -heading.
+    const half = -heading / 2;
+    this.controller.chassis().setTranslation(new Rapier.Vector3(x, 1.0, z), true);
+    this.controller.chassis().setRotation(new Rapier.Quaternion(0, Math.sin(half), 0, Math.cos(half)), true);
     this.controller.chassis().setLinvel(new Rapier.Vector3(0, 0, 0), true);
     this.model = createCarModelState();
   }
@@ -99,7 +111,7 @@ export class RapierCar {
     return {
       pos: { x: t.x, y: t.y, z: t.z }, quat: { x: r.x, y: r.y, z: r.z, w: r.w },
       speed: this.controller.currentVehicleSpeed(), gear: this.model.gear, rpm: this.model.rpm,
-      surface: surfaceAt(t.x, t.z), slipAngle: this.model.slipAngle, slide: this.model.slide,
+      surface: this.stageMode ? stageSurfaceAt(t.x, t.z) : surfaceAt(t.x, t.z), slipAngle: this.model.slipAngle, slide: this.model.slide,
       suspension: [0, 1, 2, 3].map((i) => this.controller.wheelSuspensionLength(i) ?? 0),
       wheelsInContact: [0, 1, 2, 3].map((i) => this.controller.wheelIsInContact(i)),
     };

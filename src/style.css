@@ -2,7 +2,8 @@ html, body { margin: 0; height: 100%; background: #101018; color: #e8e6d8; font-
 #app { position: fixed; inset: 0; overflow: hidden; }
 canvas { display: block; }
 #loading, #menu, #pause { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: rgba(16,16,24,.85); z-index: 10; }
-#loading[hidden], #menu[hidden], #pause[hidden] { display: none; }
+#loading[hidden], #menu[hidden], #pause[hidden], #results[hidden] { display: none; }
+#results { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: rgba(16,16,24,.85); z-index: 10; }
 .bar { width: 320px; height: 10px; background: #333; border-radius: 5px; overflow: hidden; }
 #load-bar { width: 0%; height: 100%; background: #e8a33a; }
 #load-error { color: #ff6666; min-height: 1em; }

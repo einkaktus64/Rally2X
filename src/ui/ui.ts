@@ -8,7 +8,7 @@ export class UI {
   private els: Record<string, HTMLElement> = {};
 
   constructor() {
-    for (const id of ['loading', 'menu', 'hud', 'pause', 'credits', 'settings', 'load-status', 'load-bar', 'load-error', 'bindings', 'deadzone-value']) {
+    for (const id of ['loading', 'menu', 'hud', 'pause', 'credits', 'settings', 'results', 'load-status', 'load-bar', 'load-error', 'bindings', 'deadzone-value']) {
       const el = document.getElementById(id);
       if (el) this.els[id] = el;
     }
@@ -22,10 +22,11 @@ export class UI {
     };
     show('loading', screen === 'loading');
     show('menu', screen === 'menu' || screen === 'settings' || screen === 'credits');
-    show('hud', screen === 'free-roam' || screen === 'paused');
+    show('hud', screen === 'free-roam' || screen === 'paused' || screen === 'stage');
     show('pause', screen === 'paused');
     show('credits', screen === 'credits');
     show('settings', screen === 'settings');
+    show('results', screen === 'results');
   }
 
   setLoading(progress: number, message: string): void {
@@ -59,6 +60,15 @@ export class UI {
     out('grip-scale-value', tuning.gripScale.toFixed(2));
     out('suspension-value', String(tuning.suspensionStiffness));
     out('steering-sensitivity-value', tuning.steeringSensitivity.toFixed(1));
+  }
+
+  renderResults(finalTime: number, splits: number[], best: number | null, penalties: number): void {
+    const fmt = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}.${Math.floor((t % 1) * 10)}`;
+    const set = (id: string, text: string) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+    set('results-time', `Time ${fmt(finalTime)}`);
+    set('results-splits', splits.map(fmt).join('  ') || '—');
+    set('results-best', best ? `Best ${fmt(best)}` : 'Best —');
+    set('results-penalties', `Penalties ${penalties} (+${penalties * 10}s included)`);
   }
 
   renderBindings(input: InputManager, save: SaveData): void {

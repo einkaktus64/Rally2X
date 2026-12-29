@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { WebGPURenderer } from 'three/webgpu';
 import { heightAt } from '../core/types';
 import { lerp } from '../core/loop';
+import { STAGE_POINTS, CHECKPOINT_DISTANCES, pointAtDistance } from '../race/stage';
 
 export type RendererKind = 'webgpu' | 'webgl2';
 
@@ -111,9 +112,54 @@ export function buildScene(): SceneData {
     const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 0.4), lampMat);
     lamp.position.set(2.25, 0.9, side * 0.7); carMesh.add(lamp);
   }
+  buildStageRoad(scene);
   scene.add(carMesh);
   const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 500);
   return { scene, carMesh, wheels, camera };
+}
+
+export function buildStageRoad(scene: THREE.Scene): void {
+  const W = 5;
+  const positions: number[] = [];
+  const indices: number[] = [];
+  for (const p of STAGE_POINTS) {
+    // perpendicular of incoming segment (or next for first point)
+    const next = STAGE_POINTS[STAGE_POINTS.indexOf(p) + 1] ?? p;
+    const prev = STAGE_POINTS[STAGE_POINTS.indexOf(p) - 1] ?? p;
+    const dx = (next.x - prev.x) || (p.x - prev.x); const dz = (next.z - prev.z) || (p.z - prev.z);
+    const len = Math.hypot(dx, dz) || 1;
+    const px = (-dz / len) * W; const pz = (dx / len) * W;
+    positions.push(p.x + px, p.h + 0.02, p.z + pz, p.x - px, p.h + 0.02, p.z - pz);
+  }
+  for (let i = 0; i < STAGE_POINTS.length - 1; i++) {
+    const a = i * 2; const b = a + 1; const c = a + 2; const d = a + 3;
+    indices.push(a, c, b, b, c, d);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(positions), 3));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  const road = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x9a8a6a, roughness: 1 }));
+  road.receiveShadow = true;
+  scene.add(road);
+  const postMat = new THREE.MeshStandardMaterial({ color: 0xe8a33a, roughness: 0.6 });
+  for (const d of CHECKPOINT_DISTANCES) {
+    const p = pointAtDistance(d);
+    for (const side of [1, -1]) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.3, 2.2, 0.3), postMat);
+      post.position.set(p.x + side * 6, 1.1, p.z);
+      scene.add(post);
+    }
+  }
+}
+
+export function createGhostMesh(): THREE.Group {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.35, roughness: 0.5 });
+  const body = new THREE.Mesh(new THREE.BoxGeometry(4.4, 1.1, 2.0), mat);
+  body.position.y = 0.75;
+  g.add(body);
+  return g;
 }
 
 export function placeCar(carMesh: THREE.Group, wheels: THREE.Group[], prev: { pos: { x: number; y: number; z: number }; quat: { x: number; y: number; z: number; w: number } }, current: { pos: { x: number; y: number; z: number }; quat: { x: number; y: number; z: number; w: number } }, alpha: number, steerAngle: number): void {

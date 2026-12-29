@@ -1,5 +1,5 @@
 export type Surface = 'tarmac' | 'gravel' | 'mud' | 'snow' | 'ice' | 'grass' | 'water';
-export type Screen = 'loading' | 'menu' | 'free-roam' | 'paused' | 'settings' | 'credits';
+export type Screen = 'loading' | 'menu' | 'free-roam' | 'paused' | 'settings' | 'credits' | 'stage' | 'results';
 export type GraphicsPreset = 'low' | 'medium' | 'high';
 
 export interface Vec2 { x: number; y: number; }

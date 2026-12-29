@@ -8,6 +8,7 @@ export interface SaveData {
   deadzone: number;
   preset: string;
   bestTime: number | null;
+  ghost?: Array<{ t: number; x: number; z: number; arc: number }>;
   tuning?: Partial<Tuning>;
 }
 
@@ -28,6 +29,7 @@ export function migrateSave(data: unknown): SaveData {
     deadzone: typeof d.deadzone === 'number' ? d.deadzone : 0.2,
     preset: typeof d.preset === 'string' ? d.preset : 'medium',
     bestTime: typeof d.bestTime === 'number' ? d.bestTime : null,
+    ghost: Array.isArray(d.ghost) ? d.ghost : undefined,
     tuning: d.tuning && typeof d.tuning === 'object' ? (d.tuning as Partial<Tuning>) : undefined,
   };
 }

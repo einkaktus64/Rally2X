@@ -1,3 +1,5 @@
+import type { Tuning } from '../vehicle/carModel';
+
 export const SAVE_VERSION = 1;
 
 export interface SaveData {
@@ -6,6 +8,7 @@ export interface SaveData {
   deadzone: number;
   preset: string;
   bestTime: number | null;
+  tuning?: Partial<Tuning>;
 }
 
 export function defaultSave(): SaveData {
@@ -25,6 +28,7 @@ export function migrateSave(data: unknown): SaveData {
     deadzone: typeof d.deadzone === 'number' ? d.deadzone : 0.2,
     preset: typeof d.preset === 'string' ? d.preset : 'medium',
     bestTime: typeof d.bestTime === 'number' ? d.bestTime : null,
+    tuning: d.tuning && typeof d.tuning === 'object' ? (d.tuning as Partial<Tuning>) : undefined,
   };
 }
 

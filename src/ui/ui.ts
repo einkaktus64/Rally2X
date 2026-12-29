@@ -1,6 +1,7 @@
 import type { Screen } from '../core/types';
 import type { InputManager } from '../core/input';
 import type { SaveData } from '../save/store';
+import type { Tuning } from '../vehicle/carModel';
 
 export class UI {
   screen: Screen = 'loading';
@@ -37,6 +38,27 @@ export class UI {
   setError(message: string): void {
     const el = this.els['load-error'];
     if (el) el.textContent = message;
+  }
+
+  renderTuning(tuning: Tuning): void {
+    const set = (id: string, prop: 'value' | 'checked', v: string | boolean) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (prop === 'value') (el as HTMLInputElement).value = v as string;
+      else (el as HTMLInputElement).checked = v as boolean;
+    };
+    set('drivetrain', 'value', tuning.drivetrain);
+    set('abs', 'checked', tuning.abs);
+    set('traction', 'checked', tuning.traction);
+    set('stability', 'checked', tuning.stability);
+    set('steering-assist', 'checked', tuning.steeringAssist);
+    set('grip-scale', 'value', String(tuning.gripScale));
+    set('suspension', 'value', String(tuning.suspensionStiffness));
+    set('steering-sensitivity', 'value', String(tuning.steeringSensitivity));
+    const out = (id: string, text: string) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+    out('grip-scale-value', tuning.gripScale.toFixed(2));
+    out('suspension-value', String(tuning.suspensionStiffness));
+    out('steering-sensitivity-value', tuning.steeringSensitivity.toFixed(1));
   }
 
   renderBindings(input: InputManager, save: SaveData): void {

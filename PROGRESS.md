@@ -10,7 +10,7 @@
 
 ## Next
 - Phase 0 gate PASSED: live URL `https://einkaktus64.github.io/Rally2X/` serves the built game; live smoke test passed (menu → free roam, HUD, canvas, no console/page errors; screenshot confirms lit scene).
-- Phase 1: rigid-body car with four raycast wheels, surfaces, sim-cade slide control, cameras, test track.
+- Phase 1 implementation complete, awaiting human driving approval at the gate: Rapier `DynamicRayCastVehicleController` car with four raycast wheels, pure deterministic `carModel` (torque curve, clutch, gearbox, differentials AWD/FWD/RWD, brake bias, handbrake, surfaces, ABS/traction/stability/steering assists), chase/hood/cockpit cameras, test track (gravel skidpad, ice, tarmac, mud bumps, snow, jump platform, hairpin cones), telemetry HUD and live tuning panel (drivetrain, assists, grip/suspension/steering sliders, persisted in IndexedDB save). Verified: typecheck clean, 27 unit tests pass, 4 Playwright browser tests pass (keyboard drive, brake, camera cycle, stubbed gamepad, WebGL2 fallback via `?force-webgl2`, no console errors). Production build ~5.4 MB (gzip ~2.0 MB). Physics terrain uses cuboids (flat ground, bump ridges, jump platform) — visual terrain mesh uses `heightAt`; trimesh raycast contact was flaky in this Rapier build, so terrain physics is approximate.
 
 ## Bugs
 - Pages initially served the repo root (legacy `main` source); fixed by switching to `gh-pages` deployment. `dist/` was gitignored, so the first gh-pages push failed — fixed with `git add -f dist`.

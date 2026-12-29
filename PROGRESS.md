@@ -9,7 +9,7 @@
 - Public repo created: `https://github.com/einkaktus64/Rally2X`. Pages source set to `gh-pages` branch (classic deployment); workflow builds, runs unit + Playwright tests, then pushes `dist/` to `gh-pages`.
 
 ## Next
-- Verify the `git add -f dist` fix deploys successfully and smoke-test the live URL `https://einkaktus64.github.io/Rally2X/`. Gate: lit test scene live + smoke test passing.
+- Phase 0 gate PASSED: live URL `https://einkaktus64.github.io/Rally2X/` serves the built game; live smoke test passed (menu → free roam, HUD, canvas, no console/page errors; screenshot confirms lit scene).
 - Phase 1: rigid-body car with four raycast wheels, surfaces, sim-cade slide control, cameras, test track.
 
 ## Bugs

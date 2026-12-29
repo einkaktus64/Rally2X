@@ -11,7 +11,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    environment: github-pages
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,13 +20,10 @@ jobs:
       - run: bun run test:unit
       - run: bun run test:e2e
       - run: bun run build
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dist
-          path: dist
-      - uses: actions/configure-pages@v4
-        with:
-          enablement: true
-      - uses: actions/deploy-pages@v4
-        with:
-          artifact_name: dist
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan gh-pages
+          git add dist
+          git commit -m "Deploy dist"
+          git push origin gh-pages

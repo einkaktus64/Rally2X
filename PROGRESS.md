@@ -4,15 +4,20 @@
 - Setup: Bun 1.4.5, Git, GitHub CLI authenticated, ffmpeg 9.0.3, Node LTS fallback. Skills installed (`skills-lock.json`).
 - Pinned deps: three 0.188.0, TypeScript 7.1.2, Vite 8.4.6, Rapier 0.21.0, @playwright/test 1.66.1, @types/three 0.188.0. `bun.lock` committed.
 - `AGENTS.md`, `opencode.json` (Playwright MCP local), `docs/GDD.md`, `docs/STYLE.md`.
+- Phase 0 code: `src/{core,vehicle,world,race,audio,render,ui,save}`, `public/assets/manifest.json`, `tests/{unit,e2e}`. 120 Hz loop with interpolated rendering, remappable input with deadzones, asset loading with progress/error messages, lit test scene, `window.__game` test hook (build:test/dev only).
+- Local verification: typecheck clean, 16 unit tests pass, Playwright smoke test passes (menu → free roam → keyboard drive → pause/resume/quit, no console errors). Production build ~1.2 MB.
+- Public repo created: `https://github.com/einkaktus64/Rally2X`. Pages source set to `gh-pages` branch (classic deployment); workflow builds, runs unit + Playwright tests, then pushes `dist/` to `gh-pages`.
 
 ## Next
-- Phase 0 code: folders `src/{core,vehicle,world,race,audio,render,ui,save}`, `public/assets`, `tests/{unit,e2e}`; 120 Hz loop, input, asset loading, lit test scene, test hook.
-- Ask user for public GitHub repo name before creating repo + Pages workflow. Gate: lit test scene live + smoke test passing.
+- Verify the `git add -f dist` fix deploys successfully and smoke-test the live URL `https://einkaktus64.github.io/Rally2X/`. Gate: lit test scene live + smoke test passing.
+- Phase 1: rigid-body car with four raycast wheels, surfaces, sim-cade slide control, cameras, test track.
 
 ## Bugs
-- None yet. (Verify after first build.)
+- Pages initially served the repo root (legacy `main` source); fixed by switching to `gh-pages` deployment. `dist/` was gitignored, so the first gh-pages push failed — fixed with `git add -f dist`.
+- Headless test browser falls back to WebGL2 (no WebGPU in CI/headless); WebGPU path verified locally only. FPS on real hardware not yet measured.
 
 ## Decisions
-- Repo/base placeholder: `Rally2X` (`/Rally2X/`), to confirm with user before publishing.
+- Repo/base: `Rally2X` (`/Rally2X/`), confirmed by user.
+- CI runs unit + Playwright browser tests before deploy.
 - Test hook (`window.__game`) only in `build:test` (`VITE_ENABLE_TEST_HOOK=1`) or dev; excluded from normal production build.
 - Phase 0 car is a kinematic placeholder; Rapier integration lands in Phase 1.

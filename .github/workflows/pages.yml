@@ -27,4 +27,4 @@ jobs:
           git rm -r --cached . || true
           git add -f dist
           git commit -m "Deploy dist"
-          git push origin gh-pages
+          git push origin gh-pages --force

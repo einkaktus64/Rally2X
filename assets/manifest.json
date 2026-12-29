@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "assets": [
+    { "id": "test-ground", "path": "assets/ground", "kind": "procedural" },
+    { "id": "test-car", "path": "assets/car", "kind": "procedural" },
+    { "id": "test-road", "path": "assets/road", "kind": "procedural" }
+  ]
+}

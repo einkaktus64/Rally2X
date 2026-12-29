@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rally2X</title>
+  <script type="module" crossorigin src="/Rally2X/assets/index-Cg0OWmci.js"></script>
+  <link rel="stylesheet" crossorigin href="/Rally2X/assets/index-Dx7ENLBU.css">
+</head>
+<body>
+  <div id="app">
+    <div id="loading">
+      <h1>Rally2X</h1>
+      <div id="load-status">Loading…</div>
+      <div class="bar"><div id="load-bar"></div></div>
+      <div id="load-error" role="alert"></div>
+    </div>
+    <div id="menu" hidden>
+      <h1>Rally2X</h1>
+      <p id="menu-sub">Open-world rally racing — Phase 0 test scene</p>
+      <div class="menu-buttons">
+        <button id="btn-free-roam" class="primary">Free Roam</button>
+        <button id="btn-stage" class="primary">Stage 1 — 4 km gravel</button>
+        <button id="btn-settings">Settings</button>
+        <button id="btn-credits">Credits</button>
+      </div>
+      <div id="credits" hidden>
+        <h2>Credits</h2>
+        <p>Original cars, places and music. See CREDITS.md. Libraries: three.js (MIT), Rapier (MIT).</p>
+        <button id="btn-credits-back">Back</button>
+      </div>
+      <div id="settings" hidden>
+        <h2>Settings</h2>
+        <label>Graphics preset
+          <select id="preset">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+        <label>Stick deadzone <output id="deadzone-value">0.20</output>
+          <input id="deadzone" type="range" min="0" max="0.5" step="0.01" value="0.2" />
+        </label>
+        <div id="bindings"></div>
+        <label>Drivetrain
+          <select id="drivetrain">
+            <option value="awd">AWD</option>
+            <option value="fwd">FWD</option>
+            <option value="rwd">RWD</option>
+          </select>
+        </label>
+        <label><input id="abs" type="checkbox" checked /> ABS</label>
+        <label><input id="traction" type="checkbox" checked /> Traction control</label>
+        <label><input id="stability" type="checkbox" checked /> Stability control</label>
+        <label><input id="steering-assist" type="checkbox" checked /> Steering assist</label>
+        <label>Grip scale <output id="grip-scale-value">1.00</output>
+          <input id="grip-scale" type="range" min="0.5" max="1.5" step="0.05" value="1" />
+        </label>
+        <label>Suspension stiffness <output id="suspension-value">30</output>
+          <input id="suspension" type="range" min="10" max="60" step="1" value="30" />
+        </label>
+        <label>Steering sensitivity <output id="steering-sensitivity-value">1.0</output>
+          <input id="steering-sensitivity" type="range" min="0.5" max="2" step="0.1" value="1" />
+        </label>
+        <button id="btn-reset-bindings">Reset bindings to defaults</button>
+        <button id="btn-settings-back">Back</button>
+      </div>
+    </div>
+    <div id="hud" hidden>
+      <div class="hud-row">
+        <span id="hud-speed">0 km/h</span>
+        <span id="hud-surface">tarmac</span>
+        <span id="hud-fps">-- fps</span>
+        <span id="hud-screen">free-roam</span>
+      </div>
+      <div class="hud-row">
+        <span id="hud-position">0.0, 0.0</span>
+        <span id="hud-timer">00:00.0</span>
+        <button id="btn-pause">Pause</button>
+      </div>
+      <div class="hud-row">
+        <span id="hud-gear">Gear 1 · 0 rpm</span>
+        <span id="hud-slip">Slip 0.00 rad</span>
+        <span id="hud-suspension">Susp 0.00 0.00 0.00 0.00 · 0/4</span>
+      </div>
+      <div class="hud-row">
+        <span id="hud-countdown">—</span>
+        <span id="hud-checkpoint">Checkpoint 0/8</span>
+        <span id="hud-next-note">Next note —</span>
+        <span id="hud-delta">Delta —</span>
+        <span id="hud-penalties">Penalties 0</span>
+      </div>
+    </div>
+    <div id="results" hidden>
+      <h2>Stage 1 — Results</h2>
+      <div id="results-time">Time —</div>
+      <div id="results-splits">Splits —</div>
+      <div id="results-best">Best —</div>
+      <div id="results-penalties">Penalties 0</div>
+      <button id="btn-results-restart" class="primary">Restart stage</button>
+      <button id="btn-results-menu">Back to menu</button>
+    </div>
+    <div id="pause" hidden>
+      <h2>Paused</h2>
+      <button id="btn-resume">Resume</button>
+      <button id="btn-restart">Restart</button>
+      <button id="btn-quit">Quit to menu</button>
+    </div>
+  </div>
+</body>
+</html>

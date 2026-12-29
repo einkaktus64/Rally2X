@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rally2X</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="loading">
+      <h1>Rally2X</h1>
+      <div id="load-status">Loading…</div>
+      <div class="bar"><div id="load-bar"></div></div>
+      <div id="load-error" role="alert"></div>
+    </div>
+    <div id="menu" hidden>
+      <h1>Rally2X</h1>
+      <p id="menu-sub">Open-world rally racing — Phase 0 test scene</p>
+      <div class="menu-buttons">
+        <button id="btn-free-roam" class="primary">Free Roam</button>
+        <button id="btn-settings">Settings</button>
+        <button id="btn-credits">Credits</button>
+      </div>
+      <div id="credits" hidden>
+        <h2>Credits</h2>
+        <p>Original cars, places and music. See CREDITS.md. Libraries: three.js (MIT), Rapier (MIT).</p>
+        <button id="btn-credits-back">Back</button>
+      </div>
+      <div id="settings" hidden>
+        <h2>Settings</h2>
+        <label>Graphics preset
+          <select id="preset">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+        <label>Stick deadzone <output id="deadzone-value">0.20</output>
+          <input id="deadzone" type="range" min="0" max="0.5" step="0.01" value="0.2" />
+        </label>
+        <div id="bindings"></div>
+        <button id="btn-reset-bindings">Reset bindings to defaults</button>
+        <button id="btn-settings-back">Back</button>
+      </div>
+    </div>
+    <div id="hud" hidden>
+      <div class="hud-row">
+        <span id="hud-speed">0 km/h</span>
+        <span id="hud-surface">tarmac</span>
+        <span id="hud-fps">-- fps</span>
+        <span id="hud-screen">free-roam</span>
+      </div>
+      <div class="hud-row">
+        <span id="hud-position">0.0, 0.0</span>
+        <span id="hud-timer">00:00.0</span>
+        <button id="btn-pause">Pause</button>
+      </div>
+    </div>
+    <div id="pause" hidden>
+      <h2>Paused</h2>
+      <button id="btn-resume">Resume</button>
+      <button id="btn-restart">Restart</button>
+      <button id="btn-quit">Quit to menu</button>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
